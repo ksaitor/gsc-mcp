@@ -1,8 +1,8 @@
 {
   "mcpServers": {
     "search-console": {
-      "command": "uv",
-      "args": ["run", "--directory", "/path/to/google-search-console-mcp", "python", "server.py"]
+      "command": "node",
+      "args": ["/path/to/gsc-mcp/dist/index.js"]
     }
   }
 }

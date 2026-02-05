@@ -31,8 +31,7 @@ An MCP (Model Context Protocol) server that provides comprehensive access to Goo
 
 ## Prerequisites
 
-- Python 3.10+
-- [uv](https://docs.astral.sh/uv/) (recommended) or pip
+- Node.js 18+
 - A Google account with access to Search Console properties
 
 ## Setup
@@ -40,23 +39,23 @@ An MCP (Model Context Protocol) server that provides comprehensive access to Goo
 ### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/YOUR_USERNAME/google-search-console-mcp.git
-cd google-search-console-mcp
+git clone https://github.com/ksaitor/gsc-mcp.git
+cd gsc-mcp
 ```
 
 ### 2. Install Dependencies
 
 ```bash
-uv sync
+npm install
 ```
 
-Or with pip:
+### 3. Build the Project
 
 ```bash
-pip install -e .
+npm run build
 ```
 
-### 3. Create Google OAuth Credentials
+### 4. Create Google OAuth Credentials
 
 1. Go to [Google Cloud Console - Credentials](https://console.cloud.google.com/apis/credentials)
 
@@ -90,12 +89,12 @@ pip install -e .
    - Click "Download JSON"
    - Save the file as `client_secret.json` in this directory
 
-### 4. Authenticate
+### 5. Authenticate
 
 Run the authentication script:
 
 ```bash
-uv run python auth.py
+npm run auth
 ```
 
 This will:
@@ -110,7 +109,7 @@ Success! Found 3 Search Console properties:
   - sc-domain:example.com (siteOwner)
 ```
 
-### 5. Configure MCP Client
+### 6. Configure MCP Client
 
 #### Claude Code
 
@@ -120,8 +119,8 @@ Add to your Claude Code settings (`~/.claude.json`):
 {
   "mcpServers": {
     "search-console": {
-      "command": "uv",
-      "args": ["run", "--directory", "/path/to/google-search-console-mcp", "python", "server.py"]
+      "command": "node",
+      "args": ["/path/to/gsc-mcp/dist/index.js"]
     }
   }
 }
@@ -135,14 +134,14 @@ Add to your Claude Desktop config (`~/Library/Application Support/Claude/claude_
 {
   "mcpServers": {
     "search-console": {
-      "command": "uv",
-      "args": ["run", "--directory", "/path/to/google-search-console-mcp", "python", "server.py"]
+      "command": "node",
+      "args": ["/path/to/gsc-mcp/dist/index.js"]
     }
   }
 }
 ```
 
-### 6. Restart Your MCP Client
+### 7. Restart Your MCP Client
 
 Restart Claude Code or Claude Desktop to load the new MCP server.
 
@@ -162,7 +161,7 @@ Once configured, you can ask Claude:
 Test the server with the MCP Inspector:
 
 ```bash
-npx @modelcontextprotocol/inspector uv run python server.py
+npx @modelcontextprotocol/inspector node dist/index.js
 ```
 
 This opens a web UI where you can test all tools interactively.
@@ -175,7 +174,7 @@ Your credentials don't have the required Search Console scope. Re-run:
 
 ```bash
 rm credentials.json
-uv run python auth.py
+npm run auth
 ```
 
 ### "Access blocked: This app's request is invalid"
@@ -195,13 +194,17 @@ Download your OAuth credentials:
 
 ### "This site can't be reached" during auth
 
-The auth script uses port 8080. If it's in use, you may need to modify `auth.py` to use a different port.
+The auth script uses port 8080. If it's in use, you may need to modify `src/auth.ts` to use a different port.
 
 ## Security Notes
 
 - **Never commit credentials**: Both `client_secret.json` and `credentials.json` are in `.gitignore`
 - **Read-only access**: This server only requests read access to Search Console data
 - **Local credentials**: All credentials are stored locally on your machine
+
+## Python Version
+
+Looking for the Python version? Check out the [python branch](https://github.com/ksaitor/gsc-mcp/tree/python).
 
 ## Acknowledgements
 
